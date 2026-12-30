@@ -19,7 +19,7 @@ cc_library_shared {
         "app/src/main/cpp/argon2_jni.cpp",
         "app/src/main/cpp/securekey.cpp",
     ],
-    static_libs: ["libsodium"],
+    static_libs: ["libsodium_krypton"],
     shared_libs: ["liblog"],
     system_ext_specific: true,
 }
