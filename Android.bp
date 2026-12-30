@@ -1,0 +1,67 @@
+android_library_import {
+    name: "krypton-opencv",
+    aars: ["libs/opencv-5.1.0.aar"],
+    sdk_version: "current",
+    extract_jni: true,
+}
+
+android_library_import {
+    name: "krypton-sqlcipher",
+    aars: ["libs/sqlcipher-android-4.21.0.aar"],
+    sdk_version: "current",
+    extract_jni: true,
+}
+
+cc_library_shared {
+    name: "libvaultnative",
+    header_libs: ["jni_headers"],
+    srcs: [
+        "app/src/main/cpp/argon2_jni.cpp",
+        "app/src/main/cpp/securekey.cpp",
+    ],
+    static_libs: ["libsodium"],
+    shared_libs: ["liblog"],
+    system_ext_specific: true,
+}
+
+android_app {
+    name: "Krypton",
+    manifest: "app/src/main/AndroidManifest.xml",
+    srcs: [
+        "app/src/main/java/**/*.java",
+        "app/src/main/java/**/*.kt",
+    ],
+    resource_dirs: ["app/src/main/res"],
+    static_libs: [
+        "krypton-opencv",
+        "krypton-sqlcipher",
+        "androidx.activity_activity-compose",
+        "androidx.biometric_biometric",
+        "androidx.browser_browser",
+        "androidx.camera_camera-core",
+        "androidx.camera_camera-camera2",
+        "androidx.camera_camera-lifecycle",
+        "androidx.camera_camera-view",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-tooling-preview",
+        "androidx.compose.material3_material3",
+        "androidx.core_core-ktx",
+        "androidx.exifinterface_exifinterface",
+        "androidx.fragment_fragment-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.sqlite_sqlite",
+    ],
+    jni_libs: ["libvaultnative"],
+    platform_apis: true,
+    min_sdk_version: "24",
+    privileged: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: true,
+        shrink: true,
+        shrink_resources: true,
+        proguard_flags_files: ["app/proguard-rules.pro"],
+    },
+}
